@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flores Para Ti 🌻 - Fondo Ilustrado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="frame" role="main" aria-label="Flores para ti - ilustración">
+    <!-- Top UI -->
+    <div class="topbar">
+      <h1>Flores Para Ti Monita</h1>
+      <div class="subtitle">Feliz 21 de septiembre </div>
+
+      <div class="player" aria-hidden="false">
+        <button id="playBtn" class="playbtn" title="Play/Pause">►</button>
+        <div class="bar" id="progress"><i></i></div>
+        <div id="time">0:00</div>
+      </div>
+    </div>
+
+    <!-- Scene (SVG de flores y paisaje) -->
+    <div class="scene" aria-hidden="true">
+      <?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 800"
+     width="100%" height="100%"
+     preserveAspectRatio="xMidYMid slice"
+     aria-label="Paisaje con girasoles">
+  <defs>
+    <!-- Sky gradient -->
+    <linearGradient id="gSky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#4d1220"/>
+      <stop offset="0.35" stop-color="#8f2b1e"/>
+      <stop offset="1" stop-color="#ff8a29"/>
+    </linearGradient>
+
+    <!-- Hill gradients -->
+    <linearGradient id="gHillFore" x1="0" x2="1">
+      <stop offset="0" stop-color="#1e5f2b"/>
+      <stop offset="1" stop-color="#247a35"/>
+    </linearGradient>
+    <linearGradient id="gHillMid" x1="0" x2="1">
+      <stop offset="0" stop-color="#145a2f"/>
+      <stop offset="1" stop-color="#2b8f4b"/>
+    </linearGradient>
+    <linearGradient id="gHillFar" x1="0" x2="1">
+      <stop offset="0" stop-color="#ad3b3b"/>
+      <stop offset="1" stop-color="#de6a3f"/>
+    </linearGradient>
+
+    <!-- Sunflower petals gradient -->
+    <linearGradient id="gPetal" x1="0" x2="1">
+      <stop offset="0" stop-color="#ffe082"/>
+      <stop offset="1" stop-color="#ffd54d"/>
+    </linearGradient>
+
+    <!-- Cloud shape -->
+    <g id="cloud">
+      <ellipse cx="0" cy="0" rx="90" ry="44" fill="#fff2d0" opacity="0.95"/>
+      <ellipse cx="-64" cy="6" rx="52" ry="30" fill="#fff2d0" opacity="0.95"/>
+      <ellipse cx="64" cy="8" rx="52" ry="30" fill="#fff2d0" opacity="0.95"/>
+    </g>
+
+    <!-- Sunflower group -->
+<g id="sunflower">
+  <!-- stem (behind) -->
+  <rect x="-6" y="0" width="12" height="120" rx="6" fill="#2a7b37"/>
+  
+  <!-- leaves (behind) -->
+  <g fill="#2e7b3a">
+    <ellipse cx="-28" cy="48" rx="22" ry="12" transform="rotate(-22)"/>
+    <ellipse cx="28" cy="72" rx="22" ry="12" transform="rotate(18)"/>
+  </g>
+
+  <!-- petals -->
+  <g id="petals" fill="url(#gPetal)">
+    <g transform="rotate(0) translate(0,-46)"><ellipse rx="20" ry="36"/></g>
+    <g transform="rotate(30) translate(0,-46)"><ellipse rx="20" ry="36"/></g>
+    <g transform="rotate(60) translate(0,-46)"><ellipse rx="20" ry="36"/></g>
+    <g transform="rotate(90) translate(0,-46)"><ellipse rx="20" ry="36"/></g>
+    <g transform="rotate(120) translate(0,-46)"><ellipse rx="20" ry="36"/></g>
+    <g transform="rotate(150) translate(0,-46)"><ellipse rx="20" ry="36"/></g>
+    <g transform="rotate(180) translate(0,-46)"><ellipse rx="20" ry="36"/></g>
+    <g transform="rotate(210) translate(0,-46)"><ellipse rx="20" ry="36"/></g>
+    <g transform="rotate(240) translate(0,-46)"><ellipse rx="20" ry="36"/></g>
+    <g transform="rotate(270) translate(0,-46)"><ellipse rx="20" ry="36"/></g>
+    <g transform="rotate(300) translate(0,-46)"><ellipse rx="20" ry="36"/></g>
+    <g transform="rotate(330) translate(0,-46)"><ellipse rx="20" ry="36"/></g>
+  </g>
+
+  <!-- center (front) -->
+  <circle cx="0" cy="0" r="22" fill="#4a2f18"/>
+  <circle cx="0" cy="0" r="10" fill="#261605" opacity="0.95"/>
+</g>
+
+      <!-- stem -->
+      <rect x="-6" y="0" width="12" height="120" rx="6" fill="#2a7b37"/>
+      <!-- leaves -->
+      <g fill="#2e7b3a">
+        <ellipse cx="-28" cy="48" rx="22" ry="12" transform="rotate(-22)"/>
+        <ellipse cx="28" cy="72" rx="22" ry="12" transform="rotate(18)"/>
+      </g>
+    </g>
+
+    <!-- subtle texture (optional) -->
+    <filter id="softBlur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background sky -->
+  <rect x="0" y="0" width="1200" height="800" fill="url(#gSky)"/>
+
+  <!-- Sun (soft glow) -->
+  <g transform="translate(950,120)">
+    <circle r="60" fill="#ffd59a" opacity="0.95"/>
+    <circle r="120" fill="#ffd59a" opacity="0.12"/>
+  </g>
+
+  <!-- Moving clouds (SMIL-like animateTransform for broad compatibility) -->
+  <g id="clouds" opacity="0.98">
+    <use href="#cloud" x="80" y="140" transform="scale(1.15)">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="1100 0" dur="60s" repeatCount="indefinite"/>
+    </use>
+    <use href="#cloud" x="320" y="200" transform="scale(1.45)">
+      <animateTransform attributeName="transform" type="translate" from="-200 0" to="900 0" dur="90s" repeatCount="indefinite"/>
+    </use>
+    <use href="#cloud" x="720" y="160" transform="scale(1.0)">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="1200 0" dur="75s" repeatCount="indefinite"/>
+    </use>
+  </g>
+
+  <!-- Far reddish hills -->
+  <path d="M0 420 C160 360 320 360 480 410 C640 460 820 510 1200 420 L1200 800 L0 800 Z"
+        fill="url(#gHillFar)" opacity="0.95"/>
+
+  <!-- Middle green hills -->
+  <path d="M0 480 C160 420 340 420 520 500 C700 580 900 620 1200 520 L1200 800 L0 800 Z"
+        fill="url(#gHillMid)" opacity="0.98"/>
+
+  <!-- Path / trail -->
+  <path d="M640 620 C620 600 580 590 520 560 C460 530 380 500 320 480"
+        stroke="#ffd9a3" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Foreground grassy mound -->
+  <path d="M0 660 C180 600 320 620 500 680 C680 740 880 760 1200 700 L1200 800 L0 800 Z"
+        fill="url(#gHillFore)" opacity="0.98"/>
+
+  <!-- Cluster of sunflowers (uses the reusable group) -->
+  <g id="flowersCluster" transform="translate(540,560)">
+    <use href="#sunflower" transform="translate(-220,80) scale(0.95)">
+      <animateTransform attributeName="transform" type="rotate" values="0;2;0" dur="4s" repeatCount="indefinite" additive="sum"/>
+    </use>
+    <use href="#sunflower" transform="translate(-80,20) scale(1.15)">
+      <animateTransform attributeName="transform" type="rotate" values="0;-2;0" dur="5s" repeatCount="indefinite" additive="sum"/>
+    </use>
+    <use href="#sunflower" transform="translate(60,110) scale(0.92)">
+      <animateTransform attributeName="transform" type="rotate" values="0;1.8;0" dur="3.6s" repeatCount="indefinite" additive="sum"/>
+    </use>
+    <use href="#sunflower" transform="translate(20,10) scale(1.02)">
+      <animateTransform attributeName="transform" type="rotate" values="0;-1.6;0" dur="4.4s" repeatCount="indefinite" additive="sum"/>
+    </use>
+    <use href="#sunflower" transform="translate(200,60) scale(0.78)">
+      <animateTransform attributeName="transform" type="rotate" values="0;2.2;0" dur="6s" repeatCount="indefinite" additive="sum"/>
+    </use>
+  </g>
+
+  <!-- small corner sunflowers -->
+  <g transform="translate(1100,760) scale(0.5)">
+    <use href="#sunflower" transform="translate(-300,-200) scale(1)">
+      <animateTransform attributeName="transform" type="rotate" values="0;1.2;0" dur="4s" repeatCount="indefinite" additive="sum"/>
+    </use>
+  </g>
+  <g transform="translate(-100,760) scale(0.5)">
+    <use href="#sunflower" transform="translate(80,-120) scale(1)">
+      <animateTransform attributeName="transform" type="rotate" values="0;-1.2;0" dur="4.6s" repeatCount="indefinite" additive="sum"/>
+    </use>
+  </g>
+
+  <!-- subtle sparkles -->
+  <circle cx="160" cy="120" r="2.2" fill="#fff6d1" opacity="0.9"/>
+  <circle cx="360" cy="200" r="1.6" fill="#fff6d1" opacity="0.85"/>
+  <circle cx="860" cy="150" r="2.6" fill="#fff6d1" opacity="0.88"/>
+
+  <!-- Title text (optional, can be removed if you want clean landscape) -->
+  <text x="50%" y="80" text-anchor="middle" font-family="Segoe UI, Roboto, Arial" font-size="36" fill="#ffd54d"
+        style="text-shadow: 0 4px 12px rgba(0,0,0,0.5);">
+    Te amo monita :,3
+  </text>
+</svg>
+
+    </div>
+
+    <!-- Sparkles -->
+    <div class="sparkle" style="left:80px;top:260px;"></div>
+    <div class="sparkle" style="left:320px;top:460px;"></div>
+    <div class="sparkle" style="left:220px;top:720px;"></div>
+
+    <!-- audio -->
+  <audio id="audio" preload="metadata">
+  <source src="musica/See _you _again.mp3" type="audio/mpeg">
+</audio>
+<!-- Botones para cambiar canciones -->
+<div class="playlist">
+  <button class="songBtn" data-src="musica/See_you_again.mp3">See You Again</button>
+  <button class="songBtn" data-src="musica/Florecienta.mp3">Florecienta</button>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
